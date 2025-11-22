@@ -1,0 +1,66 @@
+# OPTION 1: The "Safe" Way (Use the UI)
+# 1. Go to Settings > Automations & Scenes > Create Automation.
+# 2. Click the three dots (top right) > "Edit in YAML".
+# 3. Delete EVERYTHING in the text box.
+# 4. Paste the code block below (do NOT include these comment lines).
+
+alias: Outdoor Light Schedule
+description: 'Turn outdoor light ON at 15:00 and OFF at 09:00 (Local Time)'
+mode: single
+trigger:
+  - platform: time
+    at: '15:00:00'
+    id: turn_on
+  - platform: time
+    at: '09:00:00'
+    id: turn_off
+condition: []
+action:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: turn_on
+        sequence:
+          - service: switch.turn_on
+            target:
+              entity_id: switch.sh_op01_outdoor_smart_plug_wb_uttag_1
+      - conditions:
+          - condition: trigger
+            id: turn_off
+        sequence:
+          - service: switch.turn_off
+            target:
+              entity_id: switch.sh_op01_outdoor_smart_plug_wb_uttag_1
+
+# OPTION 2: If you MUST edit automations.yaml directly
+# Copy the code below (including the dash '-' at the start) and paste it at the VERY END of the file.
+# Ensure there is a blank line before you paste.
+
+# - id: 'outdoor_light_automation_v2'
+#   alias: Outdoor Light Schedule
+#   description: 'Turn outdoor light ON at 15:00 and OFF at 09:00'
+#   trigger:
+#   - platform: time
+#     at: '15:00:00'
+#     id: turn_on
+#   - platform: time
+#     at: '09:00:00'
+#     id: turn_off
+#   condition: []
+#   action:
+#   - choose:
+#     - conditions:
+#       - condition: trigger
+#         id: turn_on
+#       sequence:
+#       - service: switch.turn_on
+#         target:
+#           entity_id: switch.sh_op01_outdoor_smart_plug_wb_uttag_1
+#     - conditions:
+#       - condition: trigger
+#         id: turn_off
+#       sequence:
+#       - service: switch.turn_off
+#         target:
+#           entity_id: switch.sh_op01_outdoor_smart_plug_wb_uttag_1
+#   mode: single
